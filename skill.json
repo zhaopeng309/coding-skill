@@ -1,0 +1,96 @@
+{
+  "name": "coding-skill",
+  "version": "1.0.0",
+  "description": "计划驱动的开发技能包，强制实施虚拟环境、真实权限测试、Git版本控制和Plan层级管理",
+  "author": "Coding Skill Team",
+  "license": "MIT",
+  "commands": {
+    "env-check": {
+      "description": "运行环境检查（虚拟环境、测试账号、依赖、项目结构）",
+      "command": "python coding_skill.py env-check"
+    },
+    "git-tools": {
+      "description": "Git版本控制工具",
+      "subcommands": {
+        "init": {
+          "description": "初始化Git仓库和.gitignore",
+          "command": "python coding_skill.py git-tools init"
+        },
+        "commit": {
+          "description": "提交功能实现",
+          "args": [
+            {"name": "feature-id", "required": true, "description": "功能ID (如 F-1.1)"},
+            {"name": "feature-name", "required": true, "description": "功能名称"},
+            {"name": "changes", "required": true, "description": "变更描述，逗号分隔"},
+            {"name": "test-result", "description": "测试结果，默认 '✅ 通过'"},
+            {"name": "version", "description": "版本号"}
+          ],
+          "command": "python coding_skill.py git-tools commit --feature-id {feature-id} --feature-name '{feature-name}' --changes '{changes}'"
+        },
+        "merge": {
+          "description": "合并功能分支到main",
+          "args": [
+            {"name": "feature-id", "required": true, "description": "功能ID"}
+          ],
+          "command": "python coding_skill.py git-tools merge --feature-id {feature-id}"
+        }
+      }
+    },
+    "plan-manager": {
+      "description": "Plan.md版本管理器",
+      "subcommands": {
+        "init": {
+          "description": "初始化Plan目录结构",
+          "command": "python coding_skill.py plan-manager init"
+        },
+        "create": {
+          "description": "创建新Plan版本",
+          "args": [
+            {"name": "version", "required": true, "description": "版本号 (如 1.1.0)"},
+            {"name": "reason", "required": true, "description": "变更原因"},
+            {"name": "changes", "required": true, "description": "变更列表，逗号分隔"},
+            {"name": "affected", "description": "影响的功能，逗号分隔"},
+            {"name": "content-file", "required": true, "description": "Plan内容文件路径"}
+          ],
+          "command": "python coding_skill.py plan-manager create --version {version} --reason '{reason}' --changes '{changes}' --content-file '{content-file}'"
+        },
+        "revert": {
+          "description": "回退到指定Plan版本",
+          "args": [
+            {"name": "version", "required": true, "description": "目标版本号"},
+            {"name": "reason", "description": "回退原因"}
+          ],
+          "command": "python coding_skill.py plan-manager revert --version {version} --reason '{reason}'"
+        },
+        "list": {
+          "description": "列出所有Plan版本",
+          "command": "python coding_skill.py plan-manager list"
+        }
+      }
+    },
+    "test-account": {
+      "description": "运行测试账号使用示例",
+      "command": "python coding_skill.py test-account"
+    },
+    "full-example": {
+      "description": "运行完整示例项目",
+      "command": "python coding_skill.py full-example"
+    }
+  },
+  "configuration": {
+    "test_account": {
+      "username": "testuser",
+      "password": "testpassword123",
+      "email": "testuser@example.com"
+    },
+    "default_project_structure": {
+      "src": "源代码目录",
+      "tests": "测试代码目录",
+      "config": "配置文件目录"
+    }
+  },
+  "requirements": {
+    "python": ">=3.8",
+    "dependencies": ["fastapi", "uvicorn", "pydantic", "pytest", "requests"]
+  }
+}
